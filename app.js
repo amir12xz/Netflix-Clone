@@ -8,6 +8,7 @@ require('dotenv').config()
 const authrouter=require('./routers/auth')
 const profile=require('./routers/profile')
 const movie=require('./routers/movie')
+const getcreators=require('./controllers/getcreators')
 
 
 const app=express()
@@ -24,10 +25,14 @@ app.use(cors({
 app.use('/auth',authrouter)
 app.use('/profile',profile)
 app.use('/movie',movie)
+app.get('/getcreators',getcreators)
 
 
 app.use((req,res)=>{
-    return res.render('404')
+    return res.status(404).json({
+        success:false,
+        message:'صفحه مورد نظر یافت نشد'
+    })
 })
 
 

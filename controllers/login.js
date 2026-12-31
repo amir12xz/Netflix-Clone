@@ -12,21 +12,21 @@ module.exports.enterinformation = async (req, res) => {
 
         if (!user) {
             return res.status(401).json({
-                success: false,
-                message: 'شماره تلفن یا رمز عبور اشتباه است'
+                success:false,
+                message:'شماره تلفن یا رمز عبور اشتباه است'
             })
         }
 
         if (!user.isVerified) {
             return res.status(403).json({
-                success: false,
-                message: 'حساب شما احراز هویت نشده است'
+                success:false,
+                message:'حساب شما احراز هویت نشده است'
             })
         }
 
         if (!user.isActive) {
             return res.status(403).json({
-                success: false,
+                success:false,
                 message: 'اکانت شما مسدود شده است'
             })
         }
