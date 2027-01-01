@@ -166,7 +166,7 @@ module.exports.enterotp = async (req, res) => {
             maxAge: 7 * 24 * 60 * 60 * 1000
         })
 
-        await otpmodel.deleteOne({ _id: otp._id })
+        await otpmodel.deleteOne({_id:otp._id})
 
         res.clearCookie('temptoken')
 

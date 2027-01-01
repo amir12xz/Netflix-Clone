@@ -1,0 +1,34 @@
+const mongoose=require('mongoose')
+const commentschema=new mongoose.Schema({
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'user',
+        required:true
+    },
+    movie:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:'movie',
+        required:true
+    },
+    text:{
+        type:String,
+        required:true,
+        trim:true,
+        maxlength:1000
+    },
+    rating:{
+        type:Number,
+        required:true,
+        min:1,
+        max:5
+    },
+    isEdited:{
+        type:Boolean,
+        default:false
+    }
+},{
+    timestamps:true
+})
+commentschema.index({movie:1,createdAt:-1})
+commentschema.index({user:1,movie:1},{unique:true})
+module.exports=mongoose.model('comment',commentschema)

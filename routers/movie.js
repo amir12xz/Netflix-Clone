@@ -8,16 +8,19 @@ const checkid=require('./../middlewares/checkobjectid')
 const editmovie=require('./../controllers/editmovie')
 const deletemovie=require('./../controllers/deletemovie')
 const validator=require('./../middlewares/validator')
+const searchvalidator=require('./../validators/searchvalidator')
 const createmovievalidator=require('./../validators/createmovievalidator')
 const editmovievalidator=require('./../validators/editmovievalidator')
 const getmovie=require('./../controllers/getmovie')
+const searchmovie=require('./../controllers/searchmovie')
 
 router.post('/createmovie',islogin,createmovievalidator,validator,upload.fields([{name:'poster',maxCount:1},{name:'video',maxCount:1}]),createmovie)
 router.get('/getyourmovies',islogin,getyourmovie)
-router.get('/getmovie/:id',islogin,checkid,getmovieforcreator)
+router.get('/getmovieforcreator/:id',islogin,checkid,getmovieforcreator)
 router.post('/editmovie/:id',islogin,editmovievalidator,validator,checkid,upload.fields([{name:'poster',maxCount:1},{ name:'video',maxCount:1}]),editmovie)
 router.post('/deletemovie/:id',islogin,checkid,deletemovie)
 router.get('/getmovie/:id',islogin,checkid,getmovie)
+router.get('/searchmovie',searchvalidator,validator,searchmovie)
 
 
 module.exports=router

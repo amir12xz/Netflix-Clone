@@ -20,8 +20,8 @@ const ticketSchema = new mongoose.Schema({
 
     status:{
         type: String,
-        enum:['open', 'answered', 'closed'],
-        default:'open'
+        enum:['new','answered'],
+        default:'new'
     },
 
 
@@ -36,6 +36,6 @@ const ticketSchema = new mongoose.Schema({
 
 },{
     timestamps:true
-});
+})
 
-module.exports=mongoose.model('ticket',ticketSchema);
+module.exports=mongoose.model('ticket',ticketSchema)

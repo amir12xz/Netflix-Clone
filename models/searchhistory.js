@@ -16,12 +16,12 @@ const searchHistorySchema = new mongoose.Schema({
 
     clickedMovie:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:'Movie',
+        ref:'movie',
         default:null
     }
 
 },{
     timestamps:true
-});
+})
 
-module.exports =mongoose.model('searchhistory', searchHistorySchema);
+module.exports =mongoose.model('searchhistory', searchHistorySchema)

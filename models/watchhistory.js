@@ -4,13 +4,13 @@ const watchHistorySchema = new mongoose.Schema({
 
     user:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:'User',
+        ref:'user',
         required:true
     },
 
     movie:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:'Movie',
+        ref:'movie',
         required:true
     },
 

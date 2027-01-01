@@ -9,6 +9,7 @@ const authrouter=require('./routers/auth')
 const profile=require('./routers/profile')
 const movie=require('./routers/movie')
 const getcreators=require('./controllers/getcreators')
+const useractivity=require('./routers/useractivity')
 
 
 const app=express()
@@ -25,6 +26,7 @@ app.use(cors({
 app.use('/auth',authrouter)
 app.use('/profile',profile)
 app.use('/movie',movie)
+app.use('/user',useractivity)
 app.get('/getcreators',getcreators)
 
 
